@@ -11,10 +11,13 @@ MVP Feature List and some stretch goals
   * Below the lyrics will be a comment section
   * Sections of lyrics that have annotations will be highlight. When users click on those sections, annotations will appear on the right.
 ## 2. Annotations
-  * When a user highlights a portion of the lyrics and they are not signed in, a button will appear on the right saying 'Sign in to Begin Annotation'
+  * If the user is not signed in:
+    * Then when the user highlights a portion of the lyrics a button will appear on the right saying 'Sign in to Begin Annotation'
     * Clicking on that button will redirect the user to the login page. 
-  * When the user clicks on that button and they are not signed in, then they will be redirected to the login page.
-  * If they are not  
+  * If the user is signed in
+    * Then when the user highlights a portion of the lyrics a button will appear on the right saying 'Begin Annotation'
+    * Clicking on that button will open up text box where the user can type in an annotation 
+    * If the user submits the annotation, then that annotation becomes attached to that lyrical snippet.
 ## 3. Comments
 ## 4. Upvotes
 ## Bonus: Search
