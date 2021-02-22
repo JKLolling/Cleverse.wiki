@@ -34,6 +34,41 @@ Schema for Postgresql using Sequelize ORM
 * Sequelize `hasMany` `Annotations` association 
 * Sequelize `hasMany` `Comments` association 
 
+## Annotations
+
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | integer   | primary key, not null |
+| annotation  | text      | not null              |
+| lyrics      | varchar   | not null              |
+| trackId     | integer   | not null              |
+| userId      | integer   | not null              |
+| createdAt   | datetime  | not null              |
+| updatedAt   | datetime  | not null              |
+
+* `trackId` references `Tracks` table
+* `userId` references `Users` table
+* Sequelize `belongsTo` `Tracks` association 
+* Sequelize `belongsTo` `Users` association
+* Sequelize `belongsToMany` `Users` through `AnnotationLikes` association  
+
+## Comments
+
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | integer   | primary key, not null |
+| commentText | varchar   | not null              |
+| trackId     | integer   | not null              |
+| userId      | integer   | not null              |
+| createdAt   | datetime  | not null              |
+| updatedAt   | datetime  | not null              |
+
+* `trackId` references `Tracks` table
+* `userId` references `Users` table
+* Sequelize `belongsTo` `Tracks` association 
+* Sequelize `belongsTo` `Users` association 
+* Sequelize `belongsToMany` `Users` through `CommentLikes` association 
+
 ## AnnotationLikes
 
 | column name    | data type | details               |
@@ -66,36 +101,5 @@ Schema for Postgresql using Sequelize ORM
 * Sequelize `belongsTo` `Users` association 
 * Sequelize `belongsTo` `Comments` association 
 
-## Annotations
 
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| id          | integer   | primary key, not null |
-| trackId     | integer   | not null              |
-| userId      | integer   | not null              |
-| createdAt   | datetime  | not null              |
-| updatedAt   | datetime  | not null              |
-
-* `trackId` references `Tracks` table
-* `userId` references `Users` table
-* Sequelize `belongsTo` `Tracks` association 
-* Sequelize `belongsTo` `Users` association
-* Sequelize `belongsToMany` `Users` through `AnnotationLikes` association  
-
-## Comments
-
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| id          | integer   | primary key, not null |
-| commentText | varchar   | not null              |
-| trackId     | integer   | not null              |
-| userId      | integer   | not null              |
-| createdAt   | datetime  | not null              |
-| updatedAt   | datetime  | not null              |
-
-* `trackId` references `Tracks` table
-* `userId` references `Users` table
-* Sequelize `belongsTo` `Tracks` association 
-* Sequelize `belongsTo` `Users` association 
-* Sequelize `belongsToMany` `Users` through `CommentLikes` association 
 
