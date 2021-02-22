@@ -9,43 +9,46 @@ Schema for Postgresql using Sequelize ORM
 | id             | integer   | primary key, not null |
 | username       | varchar   | unique, not null      |
 | email          | email     | unique, not null      |
+| seedData       | Boolean   |                       |
 | hashedPassword | varchar   | not null              |
 | createdAt      | datetime  | not null              |
 | updatedAt      | datetime  | not null              |
 
-* Sequelize `belongsToMany` `Annotations` through `annotationLikes` association 
-* Sequelize `belongsToMany` `Comments` through `commentLikes` association
+* Sequelize `belongsToMany` `Annotations` through `AnnotationLikes` association 
+* Sequelize `belongsToMany` `Comments` through `CommentLikes` association
 * Sequelize `hasMany` `Annotations` association 
 * Sequelize `hasMany` `Comments` association 
 
-## Products
+## Tracks
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | primary key, not null |
-| productName | varchar   | not null              |
-| description | text      |                       |
-| defaultImg  | url       | not null              |
+| lyrics      | text      | not null              |
+| band        | varchar   | not null              |
+| title       | varchar   | not null              |
+| cover       | url       | not null              |
 | createdAt   | datetime  | not null              |
 | updatedAt   | datetime  | not null              |
 
-* Sequelize `belongsToMany` `Users` through `ProductMakers` association 
-* Sequelize `hasMany` `Comments` association  
-* Sequelize `belongsToMany` `Users` through `ProductLikes` association
-* Sequelize `hasMany` `ProductPhotos` 
+* Sequelize `hasMany` `Annotations` association 
+* Sequelize `hasMany` `Comments` association 
 
-## ProductPhotos
+## AnnotationLikes
 
 | column name    | data type | details               |
 |----------------|-----------|-----------------------|
 | id             | integer   | primary key, not null |
-| productId      | integer   | not null              |
-| productPicture | url       |                       |
+| userId         | integer   | not null              |
+| annotationId   | integer   | not null              |
+| liked          | Boolean   | not null              |
 | createdAt      | datetime  | not null              |
 | updatedAt      | datetime  | not null              |
 
-* `productId` references `Products` table
-* Sequelize `belongsTo` `Products` association 
+* `userId` references `Users` table
+* `annotationId` references `Annotations` table
+* Sequelize `belongsTo` `Users` association 
+* Sequelize `belongsTo` `Annotations` association 
 
 ## ProductMakers
 
