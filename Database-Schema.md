@@ -50,64 +50,52 @@ Schema for Postgresql using Sequelize ORM
 * Sequelize `belongsTo` `Users` association 
 * Sequelize `belongsTo` `Annotations` association 
 
-## ProductMakers
+## CommentLikes
+
+| column name    | data type | details               |
+|----------------|-----------|-----------------------|
+| id             | integer   | primary key, not null |
+| userId         | integer   | not null              |
+| commentId      | integer   | not null              |
+| liked          | Boolean   | not null              |
+| createdAt      | datetime  | not null              |
+| updatedAt      | datetime  | not null              |
+
+* `userId` references `Users` table
+* `commentId` references `Comments` table
+* Sequelize `belongsTo` `Users` association 
+* Sequelize `belongsTo` `Comments` association 
+
+## Annotations
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | primary key, not null |
-| productId   | integer   | not null              |
+| trackId     | integer   | not null              |
 | userId      | integer   | not null              |
 | createdAt   | datetime  | not null              |
 | updatedAt   | datetime  | not null              |
 
-* `productId` references `Products` table
+* `trackId` references `Tracks` table
 * `userId` references `Users` table
-* Sequelize `belongsTo` `Products` association 
-* Sequelize `belongsTo` `Users` association 
+* Sequelize `belongsTo` `Tracks` association 
+* Sequelize `belongsTo` `Users` association
+* Sequelize `belongsToMany` `Users` through `AnnotationLikes` association  
 
 ## Comments
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | primary key, not null |
-| comment     | varchar   | not null              |
-| productId   | integer   | not null              |
+| commentText | varchar   | not null              |
+| trackId     | integer   | not null              |
 | userId      | integer   | not null              |
 | createdAt   | datetime  | not null              |
 | updatedAt   | datetime  | not null              |
 
-* `productId` references `Products` table
+* `trackId` references `Tracks` table
 * `userId` references `Users` table
-* Sequelize `belongsTo` `Products` association 
+* Sequelize `belongsTo` `Tracks` association 
 * Sequelize `belongsTo` `Users` association 
 * Sequelize `belongsToMany` `Users` through `CommentLikes` association 
 
-## CommentLikes
-
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| id          | integer   | primary key, not null |
-| commentId   | integer   | not null              |
-| userId      | integer   | not null              |
-| createdAt   | datetime  | not null              |
-| updatedAt   | datetime  | not null              |
-
-* `commentId` references `Comments` table
-* `userId` references `Users` table
-* Sequelize `belongsTo` `Comments` association 
-* Sequelize `belongsTo` `Users` association 
-
-## ProductLikes
-
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| id          | integer   | primary key, not null |
-| productId   | integer   | not null              |
-| userId      | integer   | not null              |
-| createdAt   | datetime  | not null              |
-| updatedAt   | datetime  | not null              |
-
-* `productId` references `Products` table
-* `userId` references `Users` table
-* Sequelize `belongsTo` `Products` association 
-* Sequelize `belongsTo` `Users` association 
